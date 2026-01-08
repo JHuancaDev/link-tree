@@ -1,7 +1,7 @@
 main {
     display: block;
-    width: 100dvw;
-    height: 100dvh;
+    width: 100%;
+    height: 100%;
     text-align: center;
     background-color: #fff;
 
@@ -19,10 +19,10 @@ main {
 
     .body-link-tree {
         display: inline-block;
-        height: 90%;
-        width: 90%;
+        min-width: 280px;
 
         a {
+            position: relative;
             display: block;
             align-items: center;
             border: 2px solid #000;
@@ -30,31 +30,154 @@ main {
             margin: 1rem auto;
             padding: .5rem;
             text-decoration: none;
+            overflow: hidden;
+            z-index: 0;
         }
 
         .body-main {
-            display: grid;
+            display: flex;
             height: 25%;
             font-size: 3rem;
             align-items: center;
             color: #000;
+            height: 13rem;
         }
 
-        .body-secondary{
+        // button main
+
+        .body-main::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url("https://jhuanca.dev/logo.jpg");
+            background-size: cover;
+            background-position: center;
+            transform: scaleX(0);
+            transform-origin: bottom;
+            transition: transform .35s ease;
+            z-index: -1;
+
+        }
+
+        .body-main:hover {
+            color: #fff;
+            text-shadow:
+                -1px -1px 0 #000,
+                1px -1px 0 #000,
+                -1px 1px 0 #000,
+                1px 1px 0 #000;
+
+        }
+
+        .body-main:hover::after {
+            transform: scaleX(1);
+
+        }
+
+        // end button main
+
+        .body-secondary {
             display: flex;
             font-size: 1.5rem;
             color: #000;
             align-items: center;
             text-align: center;
             justify-content: center;
+            font-weight: 600;
 
-            svg{
+            svg {
                 padding-right: .5rem;
                 width: 1.5rem;
                 height: 1.5rem;
-                
+
             }
+        }
+
+
+        // button facebook
+        .body-secondary-facebook::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            width: 0;
+            background-color: #0866ff;
+            transition: width .35s ease;
+            z-index: -1;
 
         }
+
+        .body-secondary-facebook:hover {
+            color: #fff;
+
+        }
+
+        .body-secondary-facebook:hover::after {
+            width: 100%;
+        }
+
+        .body-secondary-facebook:hover svg {
+            fill: #fff;
+        }
+
+        // button youtube
+        .body-secondary-youtube::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            width: 0;
+            background-color: #ff0000;
+            transition: width .35s ease;
+            z-index: -1;
+
+        }
+
+        .body-secondary-youtube:hover {
+            color: #fff;
+
+        }
+
+        .body-secondary-youtube:hover::after {
+            width: 100%;
+        }
+
+        .body-secondary-youtube:hover svg {
+            fill: #fff;
+        }
+
+        // button tiktok
+
+        .body-secondary-tiktok::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            width: 0;
+            background-color: #040404;
+            transition: width .35s ease;
+            z-index: -1;
+
+        }
+
+        .body-secondary-tiktok:hover {
+            color: #fff;
+
+        }
+
+        .body-secondary-tiktok:hover::after {
+            width: 100%;
+        }
+
+        .body-secondary-tiktok:hover svg {
+            fill: #fff;
+        }
+
     }
+}
+
+footer {
+    margin-top: 1rem;
+    position: fixed;
+    width: 100%;
+    text-align: center;
+    bottom: 0;
+    position: bottom;
 }

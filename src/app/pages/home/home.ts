@@ -5,6 +5,9 @@ import { Component } from '@angular/core';
   imports: [],
   templateUrl: './home.html',
   styleUrl: './home.scss',
+  animations: [
+
+  ]
 })
 export class Home {
 
